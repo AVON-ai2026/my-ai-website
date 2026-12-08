@@ -7,7 +7,7 @@
 <style>
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; height: 100%; }
+html, body { width: 100%; height: 100%; overflow: hidden;}
 .hotspot-svg {
   width: 100vw;
   height: 100vw;
@@ -25,7 +25,7 @@ html, body { width: 100%; height: 100%; }
 </style>
 </head>
 <body>
-<svg class="hotspot-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid none">
+<svg class="hotspot-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
 
   <!-- 在这里粘贴你的base64那一行 -->
   <image href="home.png" xlink:href="home.png" width="100" height="100" />
@@ -39,7 +39,7 @@ html, body { width: 100%; height: 100%; }
 
 <!-- 热区2：日记副本 -->
 <rect fill="transparent" class="hotspot-rect" x="53.5" y="46.7" width="22" height="10.1" rx="2" ry="2" 
-      onclick="location.href='diary.html'"
+      onclick="location.href='bot.html'"
       onmouseover="this.setAttribute('fill', 'rgba(255,255,255,0.15)'); this.setAttribute('stroke', '#ffffff'); this.setAttribute('stroke-width', '0.3'); this.style.cursor='pointer';"
       onmouseout="this.setAttribute('fill', 'transparent'); this.setAttribute('stroke', 'none');"
       style="transition: all 0.2s ease;" />

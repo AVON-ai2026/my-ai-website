@@ -2,32 +2,120 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>我的 AI 作品集</title>
+<title>私密日记副本</title>
 <style>
-  body { font-family: "SimSun", "Microsoft YaHei", sans-serif; background-color: #f7f2e7; padding: 40px; color: #333; margin: 0; }
-  .container { max-width: 800px; margin: 0 auto; }
-  h1 { text-align: center; color: #4a3b2b; border-bottom: 2px dashed #b8a898; padding-bottom: 20px; }
-  .card { background: #fffef8; border: 1px solid #b8a898; border-radius: 8px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-  .card h2 { color: #b33; margin-top: 0; font-size: 20px; }
-  .card p { line-height: 1.6; color: #555; }
-  .back-btn { display: inline-block; margin-top: 30px; padding: 10px 20px; background: #4a3b2b; color: white; text-decoration: none; border-radius: 4px; }
+  /* 页面基础背景 */
+  body {
+    background-color: #f7f2e7;
+    font-family: "SimSun", "Microsoft YaHei", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  /* 锁屏界面的样式 */
+  .lock-box {
+    text-align: center;
+    background: #fffef8;
+    padding: 40px;
+    border-radius: 8px;
+    border: 2px solid #b8a898;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  .lock-box h2 { color: #4a3b2b; margin-top: 0; }
+  input {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    width: 200px;
+    text-align: center;
+  }
+  button {
+    padding: 10px 20px;
+    background: #4a3b2b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover { background: #6b5a47; }
+
+  /* 日记正文界面的样式 */
+  .diary-content {
+    display: none; /* 默认隐藏，密码正确后由 JS 打开 */
+    max-width: 600px;
+    width: 100%;
+    background: #fffef8;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  .diary-content h2 { color: #b33; border-bottom: 2px dashed #b8a898; padding-bottom: 10px; }
+  .diary-content p { line-height: 1.8; color: #333; font-size: 15px; }
+  .date { font-size: 13px; color: #888; font-style: italic; margin-bottom: 5px; }
+
+  /* 返回主页按钮 */
+  .back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #4a3b2b;
+    text-decoration: none;
+    border-bottom: 1px solid #4a3b2b;
+  }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>我的 AI 作品集</h1>
 
-  <!-- 项目卡片 1 -->
-  <div class="card">
-    <h2>项目 1：扣子抓取爆款短剧拆解工作流</h2>
-    <p><strong>背景：</strong>为了快速分析短剧市场，使用扣子搭建自动化工作流。</p>
-    <p><strong>技术栈：</strong>Coze 工作流 + 豆包大模型 + Server酱推送。</p>
-    <p><strong>成果：</strong>实现从热点抓取到结构化分析报告的自动生成与微信推送。</p>
-  </div>
-
-  <!-- 以后有新项目，复制上面的 <div class="card">...</div> 往下加即可 -->
-
-  <a href="index.html" class="back-btn">← 返回迷你世界主页</a>
+<!-- 1. 这是密码锁界面 -->
+<div class="lock-box" id="lockBox">
+  <h2>🔒 私密空间</h2>
+  <p style="color:#666; font-size:14px; margin-bottom: 20px;">请输入密码查看日记</p>
+  <input type="password" id="pwdInput" placeholder="输入密码...">
+  <br>
+  <button onclick="checkPassword()">解锁</button>
 </div>
+
+<!-- 2. 这是真正的日记内容（默认隐藏） -->
+<div class="diary-content" id="diaryContent">
+  <h2>2026年 · 我的转行手记</h2>
+
+  <p class="date">2026年11月18日</p>
+  <p>今天终于把网页的同步工具（GitHub Desktop）搞定了，以后再也不用在网页上复制粘贴代码了。我还给日记加了密码，感觉非常有成就感！接下来，我要把扣子里的 AI 工作流跑通，把真正的 AI 作品放到作品集里。</p>
+
+  <!-- 以后你要加日记，就复制下面这两行，改改字放上来 -->
+  <p class="date">2026年X月X日</p>
+  <p>这里写你未来的日记...</p>
+
+  <!-- 返回主页的链接 -->
+  <a href="index.html" class="back-link">← 退出并返回主页</a>
+</div>
+
+<!-- 3. 这是密码验证逻辑 -->
+<script>
+function checkPassword() {
+  // 【重要】：这里修改你的密码！我暂时设为了 123456
+  var correctPassword = "123456";
+
+  // 获取你输入的内容
+  var userInput = document.getElementById("pwdInput").value;
+
+  if (userInput === correctPassword) {
+    // 密码正确：隐藏锁，显示日记
+    document.getElementById("lockBox").style.display = "none";
+    document.getElementById("diaryContent").style.display = "block";
+  } else {
+    // 密码错误：弹窗提示
+    alert("密码错误，请重试！");
+    document.getElementById("pwdInput").value = ""; // 清空输入框
+  }
+}
+</script>
+
 </body>
 </html>
